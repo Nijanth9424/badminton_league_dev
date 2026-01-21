@@ -1,0 +1,28 @@
+<h1>Match Results</h1>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Winner</th>
+      <th>Loser</th>
+      <th>Played At</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @matches.each_with_index do |match, index| %>
+      <tr>
+        <td><%= index + 1 %></td>
+        <td><%= match.winner.name %></td>
+        <td><%= match.loser.name %></td>
+        <td><%= match.created_at.strftime("%d %b %Y %I:%M %p") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to "Record New Match", new_match_path %> |
+<%= link_to "Back to Players", players_path %>

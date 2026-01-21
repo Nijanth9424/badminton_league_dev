@@ -1,0 +1,11 @@
+<h1>Record Match</h1>
+
+<%= form_with model: @match do |f| %>
+  <%= f.label :winner_id, "Winner" %><br>
+  <%= f.collection_select :winner_id, @players, :id, :name %><br><br>
+
+  <%= f.label :loser_id, "Loser" %><br>
+  <%= f.collection_select :loser_id, @players, :id, :name %><br><br>
+
+  <%= f.submit "Save Match" %>
+<% end %>
